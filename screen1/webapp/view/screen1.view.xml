@@ -1,0 +1,258 @@
+<mvc:View controllerName="screen1.controller.screen1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    displayBlock="true">
+    <Page title="Delivery Management">
+        <!-- Top Toolbar -->
+        <subHeader>
+            <Toolbar>
+                <SearchField width="150px" placeholder="Delivery Number"/>
+                <Button text="Get Data" type="Emphasized" class="sapUiTinyMarginBegin"/>
+                <Button text="Consolidation" class="sapUiTinyMarginBegin"/>
+                <Select class="sapUiTinyMarginBegin" width="120px">
+                    <items>
+                        <core:Item key="1" text="Shipment Type"/>
+                    </items>
+                </Select>
+                <DatePicker value="2019-12-22" class="sapUiTinyMarginBegin"/>
+                <CheckBox text="Expedite Flag" class="sapUiTinyMarginBegin"/>
+                <DatePicker value="2019-12-22" class="sapUiTinyMarginBegin"/>
+                <ToolbarSpacer/>
+                <Button text="New" type="Emphasized"/>
+            </Toolbar>
+        </subHeader>
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- Two-column Form Layout -->
+                <HBox justifyContent="SpaceBetween">
+                    
+                    <!-- Ship To Address -->
+                    <VBox width="48%" class="sapUiTinyMarginEnd">
+                        <Label text="Ship To Address" design="Bold"/>
+                        <Label text="Company"/>
+                        <Input showValueHelp="true" width="100%"/>
+                        <Label text="Address 1"/>
+                        <Input width="100%"/>
+                        <Label text="Address 2"/>
+                        <Input width="100%"/>
+                        <Label text="Postal Code / City"/>
+                        <Input value="Maintown" width="100%"/>
+                        <Label text="Phone"/>
+                        <Input width="100%"/>
+                        <Label text="Contact Name"/>
+                        <Input width="100%"/>
+                        <Label text="Country"/>
+                        <Input width="100%"/>
+                        <Label text="Email"/>
+                        <Input width="100%"/>
+                    </VBox>
+
+                    <!-- Shipment Information -->
+                    <VBox width="48%">
+                        <Label text="Shipment Information" design="Bold"/>
+                        
+                        <HBox alignItems="End" class="sapUiSmallMarginBottom">
+                            <VBox width="100%" class="sapUiTinyMarginEnd">
+                                <Label text="Ship Method"/>
+                                <Select width="100%">
+                                    <items>
+                                        <core:Item key="1" text="Select"/>
+                                    </items>
+                                </Select>
+                            </VBox>
+                            <VBox width="100%" class="sapUiTinyMarginEnd">
+                                <Label text=" "/>
+                                <Select width="100%">
+                                    <items>
+                                        <core:Item key="1" text="Select"/>
+                                    </items>
+                                </Select>
+                            </VBox>
+                            <Button text="Get Carrier" type="Emphasized"/>
+                        </HBox>
+
+                        <HBox class="sapUiSmallMarginBottom">
+                            <VBox width="100%" class="sapUiTinyMarginEnd">
+                                <Label text="Carrier Id"/>
+                                <Input width="100%"/>
+                            </VBox>
+                            <VBox width="100%">
+                                <Label text="Payment Type"/>
+                                <Select width="100%">
+                                    <items>
+                                        <core:Item key="1" text="Sender"/>
+                                        <core:Item key="2" text="Receiver"/>
+                                    </items>
+                                </Select>
+                            </VBox>
+                        </HBox>
+
+                        <HBox class="sapUiSmallMarginBottom">
+                            <VBox width="100%" class="sapUiTinyMarginEnd">
+                                <Label text="Account #"/>
+                                <Select width="100%">
+                                    <items>
+                                        <core:Item key="1" text="Select"/>
+                                    </items>
+                                </Select>
+                            </VBox>
+                            <VBox width="100%">
+                                <Label text="Cost Center"/>
+                                <Select width="100%">
+                                    <items>
+                                        <core:Item key="1" text="Select"/>
+                                    </items>
+                                </Select>
+                            </VBox>
+                        </HBox>
+
+                        <HBox class="sapUiSmallMarginBottom">
+                            <VBox width="100%" class="sapUiTinyMarginEnd">
+                                <Label text="PO / Invoice #"/>
+                                <Input width="100%"/>
+                            </VBox>
+                            <VBox width="100%">
+                                <Label text=" "/>
+                                <Input width="100%"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox width="100%">
+                            <Label text="Notes"/>
+                            <Input width="100%"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- IconTabBar -->
+                <IconTabBar class="sapUiSmallMarginTop" expandable="false">
+                    <items>
+                        <IconTabFilter text="Packing">
+                            <Text text="Packing details will appear here"/>
+                        </IconTabFilter>
+
+                        <!-- UPDATED ADDITIONAL OPTIONS TAB -->
+                        <IconTabFilter text="Additional Options">
+                            <VBox class="sapUiSmallMargin">
+                                
+                                <!-- Top Checkboxes in Multiple Columns -->
+                                <HBox>
+                                    <VBox class="sapUiSmallMarginEnd">
+                                        <CheckBox text="COD"/>
+                                        <CheckBox text="Broker Select"/>
+                                        <CheckBox text="Hold At Location"/>
+                                        <CheckBox text="Return Label"/>
+                                        <CheckBox text="Residency Delivery"/>
+                                        <CheckBox text="Email Notifications"/>
+                                    </VBox>
+
+                                    <VBox class="sapUiSmallMarginEnd">
+                                        <CheckBox text="Alcohol"/>
+                                        <CheckBox text="Dry Ice Only"/>
+                                        <CheckBox text="Inside Pickup"/>
+                                        <CheckBox text="Inside Delivery"/>
+                                        <CheckBox text="Ship Alert email"/>
+                                        <CheckBox text="Third Party Consignee"/>
+                                    </VBox>
+
+                                    <VBox class="sapUiSmallMarginEnd">
+                                        <CheckBox text="Horn Delivery"/>
+                                        <CheckBox text="Saturday Pickup"/>
+                                        <CheckBox text="Saturday Delivery"/>
+                                        <CheckBox text="Fedex One Rate"/>
+                                        <CheckBox text="Excepection Notifications"/>
+                                        <CheckBox text="Delivery Notifications"/>
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Right-hand Side Inputs -->
+                                <form:SimpleForm
+                                    layout="ResponsiveGridLayout"
+                                    editable="true"
+                                    class="sapUiSmallMarginTop">
+
+                                    <form:content>
+                                        <Label text="Home Delivery Date"/>
+                                        <DatePicker value="2021-03-22"/>
+
+                                        <Label text="Signature Options"/>
+                                        <Select>
+                                            <items>
+                                                <core:Item key="1" text="Select"/>
+                                            </items>
+                                        </Select>
+
+                                        <Label text="Misc Options"/>
+                                        <Select>
+                                            <items>
+                                                <core:Item key="1" text="Select"/>
+                                            </items>
+                                        </Select>
+
+                                        <Label text="Indicia"/>
+                                        <Select>
+                                            <items>
+                                                <core:Item key="1" text="Select"/>
+                                            </items>
+                                        </Select>
+
+                                        <Label text="Ancillary Endorsement"/>
+                                        <Select>
+                                            <items>
+                                                <core:Item key="1" text="Select"/>
+                                            </items>
+                                        </Select>
+                                    </form:content>
+                                </form:SimpleForm>
+
+                                <!-- Bottom Charges Section -->
+                                <HBox class="sapUiSmallMarginTop" justifyContent="SpaceBetween">
+                                    <VBox width="30%">
+                                        <Label text="Dry Ice"/>
+                                        <Input/>
+                                        <Label text="Packing Cost"/>
+                                        <Input/>
+                                        <Label text="Lithium Batteries"/>
+                                        <Input/>
+                                    </VBox>
+
+                                    <VBox width="30%">
+                                        <Label text="Insurance Charges"/>
+                                        <Input/>
+                                        <Label text="Handling Cost"/>
+                                        <Input/>
+                                        <Label text="Fedex Surround"/>
+                                        <Select>
+                                            <items>
+                                                <core:Item key="1" text="Select"/>
+                                            </items>
+                                        </Select>
+                                    </VBox>
+
+                                    <VBox width="30%">
+                                        <Label text="Freight Charges"/>
+                                        <Input/>
+                                        <Label text="Taxes or Misc Charges"/>
+                                        <Input/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </IconTabFilter>
+
+                        <IconTabFilter text="Additional Details"/>
+                        <IconTabFilter text="Business Partners"/>
+                        <IconTabFilter text="Shipment Visibility"/>
+                        <IconTabFilter text="Shipping Charges"/>
+                        <IconTabFilter text="Forms  Labels"/>
+                        <IconTabFilter text="International Details"/>
+                        <IconTabFilter text="Dangerous Goods"/>
+                    </items>
+                </IconTabBar>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

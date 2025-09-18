@@ -1,0 +1,48 @@
+<mvc:View xmlns:table="sap.ui.table" controllerName="productinventory.controller.productinventory"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m">
+    <Page title="Product Inventory" id="productpage">
+    <subHeader>
+    <Toolbar >
+    <SearchField
+     id="searchField" 
+     width="100%"
+     liveChange=".onSearch"
+     placeholder="Search Products...."/>
+     <Button icon="sap-icon://filter" text="Filter" press=".onFilter"></Button>
+    </Toolbar>
+    </subHeader>
+    <content>
+    <Table id="productTable" inset="false" items="{/Products}" mode="SingleSelectMaster">
+    <headerToolbar>
+    <Toolbar >
+    <Title text="Product List" level="H2"/>
+    <ToolbarSpacer/>
+    <Button icon="sap-icon://add" text="Add" press=".onAddProduct"/>
+    <Button icon="sap-icon://edit" text="Edit" press=".onEditProduct"/>
+    <Button icon="sap-icon://delete" text="Delete" press=".onDeleteProduct"/>
+    </Toolbar>
+    </headerToolbar>
+    <columns>
+    <Column><Text text="Product ID"/></Column>
+    <Column><Text text="Name"/></Column>
+    <Column><Text text="Category"/></Column>
+    <Column><Text text="Quantity"/></Column>
+    <Column><Text text="Status"/></Column>
+    </columns>
+    <items>
+    <ColumnListItem type="Active" press=".onItempress" >
+    <cells>
+    <Text text="{ProductID}"></Text>
+    <Text text="{Name}"></Text>
+    <Text text="{Category}"></Text>
+    <Text text="{Quantity}"></Text>
+    <ObjectStatus text="{Status}" state="{StatusState}"/>
+    </cells>
+    </ColumnListItem>
+    </items>    
+    </Table>
+    </content>
+    </Page>
+</mvc:View>

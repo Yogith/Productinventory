@@ -1,0 +1,42 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog id="productDialog" title="Product Details" stretch="true">
+    <content>
+    <VBox class="sapUiSmallMargin">
+    <Label text="Product ID"></Label>
+    <Input id="inputProductID" value="{ProductID}" />
+
+                <Label text="Name"/>
+                <Input id="inputName" value="{Name}" />
+
+                <Label text="Category"/>
+                <Select id="selectCategory" selectedKey="{Category}">
+                    <items>
+                        <core:Item key="Electronics" text="Electronics"/>
+                        <core:Item key="Furniture" text="Furniture"/>
+                        <core:Item key="Stationery" text="Stationery"/>
+                    </items>
+                </Select>
+
+                <Label text="Quantity"/>
+                <StepInput id="stepQuantity" value="{Quantity}" min="0" />
+
+                <Label text="Status"/>
+                <Select id="selectStatus" selectedKey="{Status}">
+                    <items>
+                        <core:Item key="In Stock" text="In Stock"/>
+                        <core:Item key="Low Stock" text="Low Stock"/>
+                        <core:Item key="Out of Stock" text="Out of Stock"/>
+                    </items>
+                </Select>    
+    </VBox>
+    </content>
+      <beginButton>
+            <Button text="Save" type="Emphasized" press=".onSaveProduct"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelDialog"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
